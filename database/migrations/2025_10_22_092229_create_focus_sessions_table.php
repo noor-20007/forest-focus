@@ -11,7 +11,7 @@ return new class extends Migration
         Schema::create('focus_sessions', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
-            $table->integer('duration'); // بالدقائق
+            $table->integer('duration'); // in minutes
             $table->boolean('success');
             $table->timestamp('session_date');
             $table->timestamps();

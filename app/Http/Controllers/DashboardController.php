@@ -14,7 +14,7 @@ class DashboardController extends Controller
     {
         $userId = Auth::id();
 
-        // إحصائيات الأشجار
+        // Tree counts
         $todayTrees = FocusSession::where('user_id', $userId)
             ->where('success', true)
             ->whereDate('session_date', today())
@@ -36,10 +36,10 @@ class DashboardController extends Controller
             ->whereYear('session_date', now()->year)
             ->count();
 
-        // الستريك
+        // Current streak
         $streak = Streak::where('user_id', $userId)->first();
 
-        // إحصائيات الوقت
+        // Total focus time
         $totalMinutes = FocusSession::where('user_id', $userId)
             ->where('success', true)
             ->sum('duration');

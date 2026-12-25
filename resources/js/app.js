@@ -1,1 +1,1 @@
-import './bootstrap';
+import './forest-focus.js';

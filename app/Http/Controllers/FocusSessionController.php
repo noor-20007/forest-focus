@@ -24,7 +24,7 @@ class FocusSessionController extends Controller
             'session_date' => now()
         ]);
 
-        // تحديث الستريك
+        // Update streak
         $this->updateStreak(Auth::id());
 
         return response()->json($session, 201);
@@ -75,20 +75,20 @@ class FocusSessionController extends Controller
         $yesterday = Carbon::yesterday();
 
         if (!$streak->last_session_date) {
-            // أول جلسة للمستخدم
+            // First session ever
             $streak->current_streak = 1;
         } elseif ($streak->last_session_date->isToday()) {
-            // نفس اليوم - لا تحديث
+            // Same day - keep streak unchanged
             return;
         } elseif ($streak->last_session_date->equalTo($yesterday)) {
-            // يوم متتالي - زيادة الستريك
+            // Consecutive day - increment streak
             $streak->current_streak++;
         } else {
-            // كسر الستريك
+            // Streak broken - restart at 1
             $streak->current_streak = 1;
         }
 
-        // تحديث أطول ستريك
+        // Update longest streak
         if ($streak->current_streak > $streak->longest_streak) {
             $streak->longest_streak = $streak->current_streak;
         }
